@@ -1,0 +1,9 @@
+stages:
+  - stage: Infra
+    jobs:
+      - job: TerraformApply
+        steps:
+          - script: |
+              cd terraform
+              terraform init
+              terraform apply -auto-approve

@@ -1,0 +1,22 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.x'
+  - script: |
+      pip install -r requirements.txt
+      pytest -q
+    displayName: 'Run tests'
+  - task: Docker@2
+    inputs:
+      containerRegistry: acrServiceConnection
+      repository: microservice-app
+      command: buildAndPush
+      Dockerfile: docker/Dockerfile
